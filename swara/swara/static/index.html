@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Swara, your singing teacher</title>
+<style>
+  body{font-family:system-ui,sans-serif;max-width:34rem;margin:0 auto;padding:1rem;background:#fffaf2;color:#2b2118}
+  button,select,input{font:inherit;padding:.6rem 1rem;border-radius:.6rem;border:1px solid #c9b8a0;background:#fff}
+  button.main{background:#8a3b12;color:#fff;border-color:#8a3b12}
+  #status{font-weight:600;margin:1rem 0;min-height:1.5em}
+  #log p{margin:.4rem 0;padding:.5rem .8rem;border-radius:.6rem;background:#f2e8d8}
+  #log p.you{background:#e3efe0;text-align:right}
+  #marks{display:flex;flex-wrap:wrap;gap:.4rem;margin:.8rem 0}
+  #marks span{padding:.5rem .7rem;border-radius:.5rem;text-align:center;color:#fff}
+  .ok{background:#2e7d32}.high,.low{background:#b3461f}
+  button:disabled{opacity:.4}
+  pre{white-space:pre-wrap;background:#fff;border:1px dashed #8a3b12;padding:1rem}
+  form{display:flex;gap:.4rem}input{flex:1;min-width:0}
+</style>
+</head>
+<body>
+<h1>Swara</h1>
+<p>A singing teacher that listens to your notes. Use headphones if you can, in a quiet room.</p>
+<div id="setup">
+  <select id="lang"><option value="en">English</option><option value="hinglish">Hinglish</option></select>
+  <button class="main" id="start">Start lesson</button>
+</div>
+<p><label>Raga <select id="raga"></select></label></p>
+<div id="ragaBox" hidden>
+  <h2 id="ragaName"></h2>
+  <p id="aro"></p><p id="ava"></p>
+  <p id="gamaka" hidden><small>This raga lives on gamakas. Sing plain notes here; only pitch is marked,
+    so learn the oscillations from a teacher.</small></p>
+  <h3>Songs to listen to</h3><ul id="songs"></ul>
+</div>
+<div id="status" aria-live="polite"></div>
+<div id="marks"></div>
+<div id="lesson" hidden>
+  <p><button data-cmd="again">Again</button> <button data-cmd="next">Next</button>
+     <button data-cmd="slower">Slower</button> <button data-cmd="one note">One note</button>
+     <button data-cmd="songs">Songs</button>
+     <button data-cmd="stop">Stop</button></p>
+  <form id="form"><input id="typed" placeholder="Or type here"><button>Send</button></form>
+</div>
+<div id="card" hidden><pre id="cardText"></pre><a id="share" target="_blank" rel="noopener">Share on WhatsApp</a></div>
+<div id="log"></div>
+<script src="app.js"></script>
+</body>
+</html>
