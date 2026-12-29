@@ -67,7 +67,7 @@ cp .env.example .env    # LLM_API_KEY is optional
 uvicorn app.main:app --env-file .env
 ```
 
-Open http://localhost:8000 (voice commands need Chrome or Edge).
+Open https://swara-brown.vercel.app/ (voice commands need Chrome or Edge).
 
 ## Tests
 
